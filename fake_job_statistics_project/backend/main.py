@@ -3,7 +3,7 @@ FastAPI REST API backend for:
 "A Bayesian Approach to Fake Job Posting Detection:
 A Statistical Analysis of Fraudulent and Legitimate Job Advertisements"
 """
-
+from fastapi.middleware.cors import CORSMiddleware
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -40,7 +40,16 @@ from visualization import (
     get_conditional_chart_data,
     get_distribution_chart_data,
 )
-
+app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://probability-project-mqnc7bxqd-im-mahamkhursheeds-projects.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class BayesCalculateRequest(BaseModel):
     feature_key: str = Field(..., min_length=1, description="Feature key, e.g., 'has_company_logo'")
